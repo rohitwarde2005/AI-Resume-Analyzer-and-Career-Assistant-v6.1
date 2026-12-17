@@ -1,0 +1,28 @@
+AI Resume Analyzer and Career Assistant v6 – validation report
+
+PASS: Python source compilation.
+PASS: Node.js syntax check for all JavaScript source files.
+PASS: 13 automated API/logic tests with an isolated temporary in-memory MongoDB-shaped test double and temporary session signer test dependency. No real MongoDB or mock runtime is bundled. Dependencies were not installable in the restricted execution environment; the delivered tests use mongomock and actual itsdangerous when installed by the user.
+
+Covered:
+- private student history and analysis
+- all five resume templates, multi-page A4 size, extracted dates and PDF preview
+- admin company approval and ownership isolation
+- role-specific ATS evidence and deterministic rubric
+- approved job search filters, duplicate application prevention
+- consent-based single and batch company application
+- saved job isolation, saved resume rename/snapshot consistency
+- synchronized company status and interview updates
+- company dashboard scope, excludes withdrawn resumes
+- career resume upload and consent, mocked Gemini, redaction of email
+- feedback response and admin counts
+- mocked Google identity claims, student-only Google endpoint
+- external tracker CRUD, CSRF-origin rejection
+- static login/dashboard UI assertions
+
+LIMITATIONS:
+- Real PyMongo driver and local MongoDB Community server were unavailable; no live connection to user's Windows Compass environment was tested.
+- The temporary dependency shim was outside the delivered project. Run the delivered test suite using real installed dependencies and mongomock on Windows.
+- Live Google OAuth, Gemini and Remotive were not tested; configure keys and internet access.
+- Browser GUI smoke test attempted but Chromium executable unavailable. No claim of pixel-perfect or visual browser validation.
+- Optional migration utility not tested with user's actual old DB.

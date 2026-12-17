@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Resume Analyzer and Career Assistant — AI-inspired resume analysis, builder, career insights and job search dashboard.">
+  <title>AI Resume Analyzer and Career Assistant</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
+
+
+  <!-- Resume extraction and PDF generation run in Python. -->
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="v6.css"><link rel="icon" href="logo.svg" type="image/svg+xml">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="gated">
+  <div id="toast-root" class="toast-root"></div>
+  <div class="auth-gate show" id="authGate">
+    <div class="auth-art">
+      <div class="brand"><div class="brand-mark brand-v6"><img src="/logo.svg" alt=""></div><div><strong>AI Resume Analyzer<br><span>&amp; Career Assistant</span></strong><small>Career Intelligence</small></div></div>
+      <div class="auth-art-copy">
+        <span class="eyebrow">Your career workspace</span>
+        <h1>Build your future with <em>confidence.</em></h1>
+        <p>A complete career and recruitment workspace for students, employers and administrators.</p>
+        <ul class="auth-points">
+          <li><i data-lucide="gauge"></i> Resume analysis with targeted improvement suggestions</li>
+          <li><i data-lucide="file-pen-line"></i> Professional A4 resumes with PDF export</li>
+          <li><i data-lucide="history"></i> Resume-based interview preparation and career roadmaps</li>
+        <li><i data-lucide="briefcase-business"></i> Job discovery and synchronized application tracking</li><li><i data-lucide="chart-no-axes-combined"></i> Company recruitment analytics and candidate review</li></ul>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-box"><h3 class="portal-select-title">Choose your workspace</h3><div class="role-tabs" role="tablist"><button type="button" class="role-tab active" data-role="student"><i data-lucide="graduation-cap"></i>Student</button><button type="button" class="role-tab" data-role="company"><i data-lucide="building-2"></i>Company</button><button type="button" class="role-tab" data-role="admin"><i data-lucide="shield-check"></i>Admin</button></div>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-auth-tab="login" type="button">Sign in</button>
+          <button class="auth-tab" data-auth-tab="signup" type="button">Create account</button>
+        </div>
+        <h2 id="authTitle">Welcome back</h2>
+        <p class="muted" id="authSubtitle">Sign in to continue to your workspace.</p>
+        <div id="googleBtnWrap" class="google-wrap"><div id="googleBtn"></div><button type="button" class="btn google-fallback hidden" id="googleFallback"><svg viewBox="0 0 48 48" width="18" height="18"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button></div>
+        <div class="auth-divider"><span>or use email</span></div>
+        <form id="authForm" class="stack-form" novalidate>
+          <label id="nameField" class="hidden">Full name<input id="authName" type="text" autocomplete="name" placeholder="Priya Sharma"></label>
+          <div id="companyFields" class="hidden stack-form"><label>Contact person<input id="authContact" autocomplete="name"></label><label>Official website<input type="url" id="authWebsite" placeholder="https://company.com"></label></div><label><span id="emailLabel">Email</span><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Password<div class="password-wrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters" required><button type="button" id="toggleAuthPassword" aria-label="Show password">◉</button></div></label>
+          <div class="auth-error hidden" id="authError"></div>
+          <button class="btn primary full" type="submit" id="authSubmit"><i data-lucide="log-in"></i> <span>Sign in</span></button>
+        </form>
+        <p class="auth-switch" id="authSwitch">New here? <a href="#" data-switch="signup">Create a free account</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark brand-v6"><img src="/logo.svg" alt=""></div>
+        <div>
+          <strong>AI Resume Analyzer<br><span>&amp; Career Assistant</span></strong>
+          <small>Career Intelligence</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="home"><i data-lucide="layout-dashboard"></i><span>Home</span></button>
+        <button class="nav-item" data-view="analyzer"><i data-lucide="file-search-2"></i><span>Resume Analyzer</span></button>
+        <button class="nav-item" data-view="builder"><i data-lucide="file-pen-line"></i><span>Resume Builder</span></button>
+        <button class="nav-item" data-view="jobs"><i data-lucide="briefcase-business"></i><span>Job Search</span></button>
+        <button class="nav-item" data-view="career"><i data-lucide="bot"></i><span>Career Assistant</span></button>
+<button class="nav-item" data-view="platform"><i data-lucide="building-2"></i><span>Company Jobs</span></button>
+<button class="nav-item" data-view="applications"><i data-lucide="clipboard-check"></i><span>My Applications</span></button>
+        <button class="nav-item" data-view="history"><i data-lucide="history"></i><span>My History</span></button>
+        <button class="nav-item" data-view="feedback"><i data-lucide="message-square-heart"></i><span>Feedback</span></button>
+        <button class="nav-item" data-view="about"><i data-lucide="circle-help"></i><span>About</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-card" id="userCard"></div>
+        <!-- <div class="sidebar-foot">v6.0 • Python & MongoDB</div> -->
+      </div>
+    </aside>
+
+    <div class="mobile-topbar">
+      <button class="icon-btn" id="mobileMenu"><i data-lucide="menu"></i></button>
+      <div class="mobile-brand">AI Resume Analyzer<br><span>&amp; Career Assistant</span></div>
+      <button class="icon-btn" id="mobileTheme"><i data-lucide="sun-moon"></i></button>
+    </div>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="pageLabel">Home</strong></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="topTheme"><i data-lucide="sun-moon"></i></button>
+          <div class="user-menu" id="userMenu"></div>
+        </div>
+      </div>
+
+      <section id="view-home" class="view active-view"></section>
+      <section id="view-analyzer" class="view"></section>
+      <section id="view-builder" class="view"></section>
+      <section id="view-jobs" class="view"></section>
+      <section id="view-applications" class="view"></section>
+      <section id="view-feedback" class="view"></section>
+      <section id="view-about" class="view"></section>
+      <section id="view-career" class="view"></section>
+<section id="view-platform" class="view"></section>
+<section id="view-history" class="view"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="careerApplicationModal"><div class="modal career-app-modal"><button class="modal-close" data-career-close><i data-lucide="x"></i></button><h2>Add job application</h2><p class="muted">Save a job you plan to apply for or have already submitted.</p><form id="careerApplicationForm" class="stack-form"><label>Company<input name="company" required maxlength="120" placeholder="Company name"></label><label>Job title<input name="role" required maxlength="160" placeholder="e.g. Junior Software Developer"></label><label>Job / application URL<input name="url" type="url" placeholder="https://careers.company.com/job/123"></label><label>Status<select name="status"><option value="saved">Saved</option><option value="preparing">Preparing</option><option value="applied">Applied (I submitted it)</option><option value="interview">Interview</option><option value="rejected">Rejected</option><option value="offer">Offer</option><option value="withdrawn">Withdrawn</option></select></label><label>Follow-up date<input name="followup_date" type="date"></label><label>Notes<textarea name="notes" rows="3" placeholder="Eligibility notes, contact, next steps..."></textarea></label><button class="btn primary full" type="submit">Save application</button></form></div></div>
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal admin-modal">
+      <button class="modal-close" data-close-modal="adminModal"><i data-lucide="x"></i></button>
+      <div id="adminLoginView">
+        <div class="modal-icon"><i data-lucide="shield-check"></i></div>
+        <span class="eyebrow">Restricted access</span>
+        <h2>Admin Login</h2>
+        <p class="muted">Sign in to review resume submissions, analytics and activity logs.</p>
+        <form id="adminLoginForm" class="stack-form">
+          <label>Admin Email<input id="adminId" type="email" autocomplete="username" placeholder="admin@example.com" required></label>
+          <label>Password<div class="password-wrap"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter password" required><button type="button" id="toggleAdminPassword" aria-label="Show password">◉</button></div></label>
+          <button class="btn primary full" type="submit"><i data-lucide="log-in"></i> Sign in</button>
+          <div class="login-hint"><i data-lucide="info"></i> Use the administrator credentials configured in .env.</div>
+        </form>
+      </div>
+
+      <div id="adminPanelView" class="hidden">
+        <div class="admin-head">
+          <div>
+            <span class="eyebrow">Control center</span>
+            <h2>Admin Panel</h2>
+          </div>
+          <button class="btn ghost" id="adminLogout"><i data-lucide="log-out"></i> Logout</button>
+        </div>
+        <div class="admin-stats" id="adminStats"></div>
+        <div class="admin-tabs">
+          <button class="mini-tab active" data-admin-tab="overview">Overview</button>
+          <button class="mini-tab" data-admin-tab="feedback">Feedback</button>
+          <button class="mini-tab" data-admin-tab="analyses">Resume Submissions</button>
+          <button class="mini-tab" data-admin-tab="logs">Activity Logs</button>
+          <button class="mini-tab" data-admin-tab="settings">Settings</button>
+        </div>
+        <div id="adminTabContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="upgrade.js"></script>
+<script src="final.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
